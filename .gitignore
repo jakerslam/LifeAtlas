@@ -1,0 +1,6 @@
+*.db
+*.db-*
+*.owner
+__pycache__/
+*.egg-info/
+.venv/

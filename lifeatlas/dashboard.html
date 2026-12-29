@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LifeAtlas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f3;color:#20352e;font:15px system-ui}header{background:#17392e;color:white;padding:24px 5%;display:flex;align-items:center;gap:18px}h1,h2,p{margin:0 0 10px}header h1{margin:0}small{color:#718278}header small{color:#c2d6ca}main{max-width:1200px;margin:auto;padding:28px 5%}nav,.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}button,input,select{font:inherit;border:1px solid #bdccc3;border-radius:8px;padding:10px;background:white;color:inherit}button{cursor:pointer}button:hover,button.active{background:#d8e9df}section,.card{background:white;border:1px solid #dce4dd;border-radius:14px;padding:20px;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metric{font-size:30px;font-weight:650}.row{border-top:1px solid #e0e7e1;padding:13px 0;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere}#error{color:#a42b20}label{display:block}input{max-width:100%}
+</style>
+<header><div><h1>LifeAtlas</h1><small>Your life, mapped.</small></div></header>
+<main><div class="bar"><input id="token" type="password" placeholder="Owner access token" autocomplete="off"><button onclick="connect()">Connect</button></div><p id="error" role="alert"></p>
+<nav id="nav"></nav><div id="content"><section>Connect using the token in your local database’s .owner file.</section></div></main>
+<script>
+let token='', tab='Overview', facts=[], fields=[];
+const el=id=>document.getElementById(id);
+function node(tag,t){let n=document.createElement(tag);n.textContent=t;return n}
+async function api(name,args={}){let r=await fetch('/v1/'+name,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(args)});let d=await r.json();if(!r.ok)throw Error(d.error);return d}
+async function connect(){token=el('token').value;try{fields=await api('get_schema');el('token').value='';await show()}catch(e){el('error').textContent=e.message}}
+function nav(){el('nav').replaceChildren();for(let t of ['Overview','Life Explorer','Review Center','Schema','Export']){let b=node('button',t);b.className=t===tab?'active':'';b.onclick=()=>{tab=t;show()};el('nav').append(b)}}
+async function show(){try{el('error').textContent='';nav();facts=await api('search_facts',{limit:500});let c=el('content');c.replaceChildren();let s=node('section','');c.append(s);s.append(node('h2',tab));
+if(tab==='Overview'){let g=node('div','');g.className='grid';for(let [k,v] of [['Visible assertions',facts.length],['Confirmed',facts.filter(f=>['confirmed','verified'].includes(f.state)).length],['Awaiting review',facts.filter(f=>['unconfirmed','inferred'].includes(f.state)).length],['Categories',new Set(facts.map(f=>f.field.split('.')[0])).size]]){let b=node('div','');b.className='card';let m=node('div',v);m.className='metric';b.append(m,node('small',k));g.append(b)}s.append(g);s.append(node('p','Recent assertions'));render(s,facts.slice(0,8));}
+if(tab==='Life Explorer'){let q=document.createElement('input');q.placeholder='Search facts';s.append(q);let list=node('div','');s.append(list);let draw=()=>{list.replaceChildren();render(list,facts.filter(f=>JSON.stringify(f).toLowerCase().includes(q.value.toLowerCase())))};q.oninput=draw;draw()}
+if(tab==='Review Center')render(s,facts.filter(f=>['unconfirmed','inferred','stale'].includes(f.state)),true);
+if(tab==='Schema'){for(let f of fields)s.append(node('div',f.id+' · '+f.type))}
+if(tab==='Export'){let b=node('button','Download visible assertions');b.onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(facts,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='lifeatlas-facts.json';a.click();URL.revokeObjectURL(u)};s.append(b)}
+}catch(e){el('error').textContent=e.message}}
+function render(parent,fs,review=false){for(let f of fs){let r=node('div','');r.className='row';r.append(node('strong',f.label+' · '+f.field),node('p',String(f.value??'—')+' · '+f.state));let d=document.createElement('details');d.append(node('summary','Evidence and history'),node('p',f.source+' · '+f.learned),node('p',f.evidence||'No excerpt'));r.append(d);if(review){for(let state of ['confirmed','unconfirmed','deleted']){let b=node('button',state);b.onclick=async()=>{try{await api('review_fact',{id:f.id,state});await show()}catch(e){el('error').textContent=e.message}};r.append(b)}}parent.append(r)}}
+nav();
+</script></html>

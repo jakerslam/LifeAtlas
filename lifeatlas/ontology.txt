@@ -1,0 +1,145 @@
+identity.person|legal_name preferred_name birth_date birth_place pronouns name_pronunciation birth_name name_script
+identity.citizenship|country citizenship_type acquired_date expiry_date issuing_authority
+identity.language|language speaking_level reading_level writing_level acquisition_method
+identity.location|country region city arrival_date departure_date relocation_reason
+identity.affiliation|affiliation_name affiliation_type start_date end_date
+household.member|relationship shared_residence dependent_status care_responsibility
+household.pet|species breed pet_name adoption_date care_requirements veterinarian
+household.responsibility|task frequency assigned_person next_due
+household.event|event_type event_date location participants
+career.employment|employer job_title industry start_date end_date employment_type work_location reporting_role weekly_hours compensation_amount compensation_currency compensation_period
+career.responsibility|role_description employer scope team_size
+career.accomplishment|description date measurable_result supporting_document
+career.certification|credential issuer issue_date expiry_date credential_id
+career.application|organization position applied_date stage outcome interview_date
+career.contact|person organization professional_role connection_date
+education.enrollment|institution program degree start_date completion_date enrollment_status attendance_mode
+education.course|course_name provider completion_date grade credit_hours subject
+education.project|title institution supervisor deliverable completion_date
+education.resource|resource_title author format usage_date
+skills.competency|skill_name skill_type proficiency assessment_date years_experience evidence_reference
+skills.portfolio|artifact_name artifact_type contribution publication_date url
+technology.device|manufacturer model device_type purchase_date operating_system ownership_status warranty_end
+technology.application|product_name version platform install_date usage_purpose license_type
+technology.subscription|provider plan renewal_date billing_period monthly_cost cancellation_date
+technology.environment|editor runtime package_manager operating_system deployment_target
+technology.ai_tool|provider model_name integration_method usage_scope
+housing.residence|address city region country occupancy_type move_in move_out rent_amount lease_end
+housing.property|property_type floor_area area_unit bedroom_count ownership_share purchase_date
+housing.appliance|appliance_type manufacturer model installation_date service_date
+housing.utility|utility_type provider account_status billing_period
+housing.furnishing|item_type material purchase_date room
+housing.project|project_name scope start_date target_date completion_date
+transport.vehicle|make model model_year vehicle_type acquisition_date disposal_date odometer_distance fuel_type
+transport.maintenance|service_type service_date mileage service_provider cost
+transport.commute|origin destination mode duration_minutes frequency
+transport.license|license_class issuing_region issue_date expiry_date
+transport.subscription|provider pass_type renewal_date coverage_area
+finance.income|source_type payer amount currency frequency start_date end_date
+finance.product|institution product_type opening_date closure_date interest_rate
+finance.expense|merchant amount currency frequency next_payment category
+finance.business|business_name ownership_share registration_date business_type
+finance.purchase|merchant purchase_date amount currency payment_method return_deadline
+products.item|product_name brand model category acquired_date condition replacement_date
+products.experience|product_reference usage_duration reported_issue warranty_claim_date resolution
+products.service|provider service_type start_date end_date plan
+health.measurement|measurement_type numeric_value unit measured_date
+health.clothing|garment_type sizing_system size fit_requirement
+health.accessibility|requirement_type accommodation equipment context
+health.record|condition_name diagnosis_date clinician_reference treatment_description
+health.device|equipment_type manufacturer model prescribed_date
+activities.sport|sport_name participation_level frequency location last_participation
+activities.game|game_name platform first_played last_played game_mode
+activities.book|title author started_date finished_date format
+activities.media|title media_type consumption_date platform
+activities.creative|discipline medium project_name practice_frequency
+activities.club|organization role joined_date left_date
+travel.trip|destination departure_date return_date travel_mode purpose
+travel.visit|country city visit_date duration_days
+travel.stay|accommodation location check_in check_out accommodation_type
+travel.document|document_type issuing_country expiry_date
+projects.project|name description status start_date end_date repository_url owner_role
+projects.business|name registration_region launch_date business_model
+projects.research|title research_area methodology publication_date
+projects.milestone|project_reference title target_date achieved_date
+projects.collaboration|project_reference collaborator role contribution
+routines.schedule|activity start_time end_time timezone recurrence
+routines.shopping|store category frequency last_visit
+routines.establishment|name location visit_frequency purpose
+routines.household|task recurrence preferred_time
+history.transition|event_type event_date previous_state next_state
+history.purchase|item purchase_date significance
+history.milestone|description event_date location
+identity.name_record|given_name middle_name family_name suffix former_name transliteration
+identity.address_record|street_line postal_code locality administrative_area country valid_from valid_until
+identity.document|document_type issuing_country issue_date expiry_date
+identity.contact_channel|channel_type address_label verification_date
+household.relationship|person_reference relationship_type established_date ended_date
+household.care|recipient care_type weekly_hours provider_reference
+household.membership|member_reference household_role joined_date departed_date
+career.contract|employer contract_type notice_period start_date end_date
+career.benefit|benefit_type provider eligibility_date coverage_description
+career.training|provider training_title completion_date credential_reference
+career.publication|title publisher publication_date contribution
+career.award|award_name granting_body award_date reason
+career.portfolio|project_reference role outcome evidence_url
+education.institution|institution_name campus accreditation country
+education.exam|exam_name date score scale subject
+education.scholarship|award_name provider amount currency award_date
+education.enrollment_detail|enrollment_reference attendance_status term academic_standing
+education.thesis|title institution supervisor submission_date defense_date
+skills.language_exam|language exam_name score scale date
+skills.credential|credential_name issuer assessment_method expiry_date
+skills.tool_practice|tool_name first_used last_used proficiency
+technology.peripheral|device_type manufacturer connection_type purchase_date
+technology.network|connection_type provider bandwidth installation_date
+technology.account|service_name account_type creation_date closure_date
+technology.storage|medium_type capacity unit location
+technology.domain|domain_name registrar renewal_date purpose
+housing.lease|property_reference landlord start_date end_date deposit_amount
+housing.repair|issue_description reported_date completion_date contractor cost
+housing.room|room_type floor area area_unit
+housing.insurance|provider coverage_type renewal_date premium
+housing.energy|provider meter_type billing_period consumption unit
+transport.ticket|operator route departure_time arrival_time fare currency
+transport.parking|location permit_type expiry_date monthly_cost
+transport.insurance|provider coverage_type renewal_date premium
+transport.fuel|fuel_type quantity unit purchase_date cost
+transport.bicycle|manufacturer model frame_type acquisition_date
+finance.budget|category period planned_amount currency actual_amount
+finance.invoice|issuer invoice_date due_date amount currency payment_status
+finance.tax_record|jurisdiction tax_year filing_date filing_status
+finance.asset|asset_type acquisition_date valuation_date valuation currency
+finance.loan|lender principal currency interest_rate maturity_date
+finance.refund|merchant original_purchase refund_date amount currency
+products.repair|item_reference repair_date provider issue_description outcome
+products.return|item_reference return_date reason refund_status
+products.warranty|item_reference provider start_date expiry_date coverage
+products.delivery|merchant order_date delivery_date delivery_method
+health.appointment|provider_reference appointment_date appointment_type
+health.allergy|allergen reaction documented_date
+health.medication|medicine_name dose unit schedule start_date end_date
+health.measurement_context|measurement_reference device_reference method
+health.care_plan|provider_reference plan_description start_date end_date
+activities.session|activity_reference session_date duration_minutes location
+activities.instrument|instrument_type manufacturer acquisition_date
+activities.performance|title venue performance_date role
+activities.membership|organization membership_type start_date end_date
+activities.collection|collection_name item_type storage_location
+travel.flight|carrier origin_airport destination_airport departure_time arrival_time
+travel.booking|provider booking_type booking_date cancellation_deadline
+travel.visa|issuing_country visa_type issue_date expiry_date
+travel.itinerary|trip_reference stop_location arrival_date departure_date
+projects.release|project_reference version release_date artifact_url
+projects.repository|host repository_name visibility creation_date
+projects.task|project_reference task_title status due_date assignee
+projects.decision|project_reference decision_date decision_summary outcome
+projects.funding|project_reference funder amount currency award_date
+routines.meal|meal_type usual_time location recurrence
+routines.exercise|activity_type duration_minutes frequency location
+routines.service|service_type provider recurrence next_date
+routines.volunteering|organization role frequency start_date end_date
+history.employment_change|previous_employer next_employer transition_date
+history.education_change|institution qualification completion_date
+history.residence_change|previous_city next_city move_date
+history.vehicle_change|vehicle_reference acquisition_date disposal_date
